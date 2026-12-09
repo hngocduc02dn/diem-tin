@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Điểm Tin — chính trị, xã hội, chiến tranh và trí tuệ nhân tạo.">
+<title>Điểm Tin — Bản tin tiếng Việt</title>
+<style>
+:root{--ink:#102136;--muted:#506173;--paper:#f6f4ef;--white:#fff;--line:#d5d9da;--red:#a82a25;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}a{color:inherit}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #c23d31;outline-offset:4px}.wrap{width:min(1220px,calc(100% - 64px));margin:auto}
+header{background:#101e30;color:white}.mast{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:15px 0}.brand{font:700 38px/1 var(--serif);text-decoration:none}.brand span{color:#ff7569}.mast a:last-child{font-size:.9rem}.nav{background:var(--white);border-bottom:1px solid var(--line)}.tabs{display:flex;gap:24px;overflow:auto}.tabs button{flex:none;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:11px 0;color:var(--muted);font-weight:650}.tabs button[aria-pressed=true]{border-color:var(--red);color:var(--red)}.intro{padding:36px 0 23px;display:flex;justify-content:space-between;align-items:end;gap:20px}.eyebrow,.tag{color:var(--red);font-weight:750;font-size:.82rem;text-transform:uppercase;letter-spacing:.08em}h1,h2,h3{font-family:var(--serif);line-height:1.12;margin:0}h1{font-size:clamp(2.6rem,6vw,5rem);letter-spacing:-.06em}.intro p{margin:.5rem 0 0;color:var(--muted)}input{background:white;border:1px solid #9ca8b3;padding:9px 13px;border-radius:5px;color:var(--ink);width:min(270px,100%)}.feature{display:grid;grid-template-columns:1.35fr 1fr;background:#142840;color:white;min-height:320px}.feature img{height:100%;min-height:265px}.feature .copy{padding:clamp(24px,4vw,56px);align-self:center}.feature .tag{color:#ff9f91}.feature h2{font-size:clamp(1.9rem,4.1vw,3.45rem);margin:.55rem 0}.feature p{color:#dce4ee}.read{display:inline-block;text-decoration:underline;text-underline-offset:4px;font-weight:700}.section{display:grid;grid-template-columns:1fr 285px;gap:32px;margin:36px 0 50px}.section h2{font-size:2rem;padding:0 0 12px;border-bottom:2px solid var(--ink);margin-bottom:17px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{background:var(--white);border:1px solid var(--line)}img{display:block;width:100%;object-fit:cover;background:#273b4c}.card img{aspect-ratio:16/8}.card .copy{padding:17px}.card h3{font-size:1.45rem;margin:.4rem 0}.card p{margin:.5rem 0;color:var(--muted)}.sources{scroll-margin-top:16px}.sources a{display:block;padding:11px 0;border-bottom:1px solid var(--line);font-weight:650;text-underline-offset:3px}.sources p{color:var(--muted);margin:0 0 6px}footer{background:#101e30;color:#dbe6f1;padding:20px 0}dialog{color:var(--ink);background:var(--white);border:0;padding:24px;width:min(620px,calc(100% - 32px));max-height:85vh}dialog::backdrop{background:#09192ab5}dialog h2{font-size:2rem}dialog button{border:1px solid var(--line);background:var(--paper);padding:4px 13px;display:block;margin:0 0 16px auto}.notice{margin:13px 0 0;color:var(--muted);font-size:.88rem}[hidden]{display:none!important}
+@media(max-width:760px){.wrap{width:calc(100% - 32px)}.intro{align-items:start;flex-direction:column}.feature,.section{grid-template-columns:1fr}.feature img{height:225px;min-height:0}.tabs{gap:18px}.cards{gap:12px}}@media(max-width:460px){.cards{grid-template-columns:1fr}.mast{padding:12px 0}}
+</style>
+</head>
+<body>
+<header id="top"><div class="wrap mast"><a class="brand" href="#top">Điểm<span>Tin</span></a><a href="#nguon">Nguồn đọc</a></div></header>
+<nav class="nav" aria-label="Chuyên mục"><div class="wrap tabs" id="tabs"></div></nav>
+<main class="wrap">
+<div class="intro"><div><div class="eyebrow">Bản tin tiếng Việt</div><h1 id="heading">Điểm tin</h1><p>Chính trị, xã hội, chiến tranh và trí tuệ nhân tạo.</p></div><input id="search" type="search" aria-label="Tìm bài viết" placeholder="Tìm bài viết…"></div>
+<div id="feature"></div>
+<p class="notice">Ấn bản mẫu. Nội dung được cập nhật thủ công.</p>
+<div class="section"><section aria-labelledby="articles"><h2 id="articles">Bài viết</h2><p id="empty" role="status" hidden>Không tìm thấy bài phù hợp.</p><div class="cards" id="cards"></div></section>
+<aside class="sources" id="nguon" aria-labelledby="source-title"><h2 id="source-title">Nguồn đọc</h2><p>Theo dõi thông tin tại nguồn.</p><a href="https://www.reuters.com/world/">Reuters · Thế giới</a><a href="https://www.un.org/en/">Liên Hợp Quốc</a><a href="https://www.icrc.org/en">Hội Chữ thập đỏ Quốc tế</a><a href="https://www.deeplearning.ai/the-batch/">The Batch · AI</a></aside>
+</div></main>
+<footer><div class="wrap">Điểm Tin · Bản tin tiếng Việt</div></footer>
+<dialog id="reader" aria-labelledby="story-title"><form method="dialog"><button>Đóng</button></form><div class="tag" id="story-tag"></div><h2 id="story-title"></h2><p id="story-body"></p></dialog>
+<script>
+// Thêm hoặc sửa bài tại đây. Bài đầu tiên là bài nổi bật trên trang chủ.
+const articles = [
+  {category:'Chính trị', title:'Đọc một quyết định chính sách từ đâu?', summary:'Ba điểm để nắm nội dung văn bản, thời điểm có hiệu lực và đối tượng chịu tác động.', body:'Bắt đầu từ văn bản gốc và ghi lại cơ quan ban hành, ngày công bố cùng phạm vi áp dụng. Đọc phần hiệu lực và điều khoản chuyển tiếp để hiểu khi nào thay đổi bắt đầu. Sau đó đối chiếu cách đưa tin từ các nguồn khác nhau để nắm bối cảnh.', photo:'photo-1529107386315-e1a2ed48a620'},
+  {category:'Xã hội', title:'Đọc dữ liệu đô thị qua nhu cầu đi lại', summary:'Kết nối số liệu về giao thông với trải nghiệm đi lại hằng ngày.', body:'Xem thời điểm thu thập số liệu, địa bàn và nhóm người được khảo sát. So sánh thời gian di chuyển giữa các phương tiện và khung giờ để hiểu một thay đổi ảnh hưởng đến ai.', photo:'photo-1480714378408-67cf0d13bc1b'},
+  {category:'Chiến tranh', title:'Theo dõi tác động nhân đạo của xung đột', summary:'Cách đọc các báo cáo về dân thường, di dời và tiếp cận cứu trợ.', body:'Khi đọc báo cáo nhân đạo, hãy ghi lại mốc thời gian và cách tổ chức thu thập số liệu. Chú ý sự khác biệt giữa số người phải rời nhà, số người cần hỗ trợ và số người đã được tiếp cận cứu trợ.', photo:'photo-1451187580459-43490279c0fa'},
+  {category:'AI', title:'Đánh giá một công cụ AI trước khi dùng', summary:'Bắt đầu từ tác vụ thực tế, độ chính xác và cách xử lý dữ liệu.', body:'Chọn một tác vụ cụ thể và thử bằng vài ví dụ đại diện. Kiểm tra từng kết quả với nguồn gốc đáng tin cậy, rồi đọc điều khoản về lưu trữ và sử dụng dữ liệu trước khi nhập nội dung nhạy cảm.', photo:'photo-1677442136019-21780ecad995'}
+];
+const categories = ['Tất cả', 'Chính trị', 'Xã hội', 'Chiến tranh', 'AI'];
+const byId = id => document.getElementById(id);
+const search = byId('search');
+const reader = byId('reader');
+let selected = categories[0];
+function element(tag, label, className) {
+  const node = document.createElement(tag);
+  if (label) node.textContent = label;
+  if (className) node.className = className;
+  return node;
+}
+function normalize(value) {
+  return value.toLocaleLowerCase('vi').normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd');
+}
+function articleCard(article, featured = false) {
+  const card = element('article', '', featured ? 'feature' : 'card');
+  const image = element('img');
+  image.alt = '';
+  image.loading = featured ? 'eager' : 'lazy';
+  image.src = 'https://images.unsplash.com/' + article.photo + '?auto=format&fit=crop&w=' + (featured ? 1200 : 720) + '&q=78';
+  const copy = element('div', '', 'copy');
+  const link = element('a', 'Đọc bài', 'read');
+  link.href = '#bai-viet';
+  link.setAttribute('aria-label', 'Đọc bài: ' + article.title);
+  link.addEventListener('click', event => {
+    event.preventDefault();
+    byId('story-tag').textContent = article.category + ' · Bài mẫu';
+    byId('story-title').textContent = article.title;
+    byId('story-body').textContent = article.body;
+    reader.showModal();
+  });
+  copy.append(element('div', article.category, 'tag'), element(featured ? 'h2' : 'h3', article.title), element('p', article.summary), link);
+  card.append(image, copy);
+  return card;
+}
+function render() {
+  const query = normalize(search.value.trim());
+  const matches = articles.filter(article =>
+    (selected === categories[0] || article.category === selected) &&
+    normalize([article.category, article.title, article.summary, article.body].join(' ')).includes(query));
+  const showFeature = selected === categories[0] && !query && matches.length > 1;
+  byId('heading').textContent = selected === categories[0] ? 'Điểm tin' : selected;
+  byId('feature').replaceChildren(...(showFeature ? [articleCard(matches[0], true)] : []));
+  byId('cards').replaceChildren(...matches.slice(showFeature ? 1 : 0).map(article => articleCard(article)));
+  byId('empty').hidden = matches.length > 0;
+  for (const button of byId('tabs').children) {
+    button.setAttribute('aria-pressed', String(button.textContent === selected));
+  }
+}
+for (const category of categories) {
+  const button = element('button', category);
+  button.type = 'button';
+  button.addEventListener('click', () => {
+    selected = category;
+    render();
+  });
+  byId('tabs').append(button);
+}
+search.addEventListener('input', render);
+render();
+</script>
+</body>
+</html>
