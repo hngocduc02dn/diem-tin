@@ -5,7 +5,7 @@ $sources = @(
     @{ name='BBC Asia'; topic='politics'; url='https://feeds.bbci.co.uk/news/world/asia/rss.xml' }
     @{ name='Al Jazeera'; topic='politics'; url='https://www.aljazeera.com/xml/rss/all.xml' }
     @{ name='DW'; topic='politics'; url='https://rss.dw.com/rdf/rss-en-all' }
-    @{ name='UN News'; topic='society'; url='https://news.un.org/feed/subscribe/en/news/all/rss.xml' }
+    @{ name='BBC Health'; topic='society'; url='https://feeds.bbci.co.uk/news/health/rss.xml' }
     @{ name='The Guardian: Global Development'; topic='society'; url='https://www.theguardian.com/global-development/rss' }
     @{ name='The Guardian: Ukraine'; topic='war'; url='https://www.theguardian.com/world/ukraine/rss' }
     @{ name='The Guardian: Middle East'; topic='war'; url='https://www.theguardian.com/world/middleeast/rss' }
