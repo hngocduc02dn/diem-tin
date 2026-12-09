@@ -5,9 +5,10 @@ $sources = @(
     @{ name='BBC Asia'; topic='politics'; url='https://feeds.bbci.co.uk/news/world/asia/rss.xml' }
     @{ name='Al Jazeera'; topic='politics'; url='https://www.aljazeera.com/xml/rss/all.xml' }
     @{ name='DW'; topic='politics'; url='https://rss.dw.com/rdf/rss-en-all' }
-    @{ name='UN News: Human Rights'; topic='society'; url='https://news.un.org/feed/subscribe/en/news/topic/human-rights/feed/rss.xml' }
-    @{ name='UN News: Health'; topic='society'; url='https://news.un.org/feed/subscribe/en/news/topic/health/feed/rss.xml' }
-    @{ name='UN News: Peace and Security'; topic='war'; url='https://news.un.org/feed/subscribe/en/news/topic/peace-and-security/feed/rss.xml' }
+    @{ name='UN News'; topic='society'; url='https://news.un.org/feed/subscribe/en/news/all/rss.xml' }
+    @{ name='The Guardian: Global Development'; topic='society'; url='https://www.theguardian.com/global-development/rss' }
+    @{ name='The Guardian: Ukraine'; topic='war'; url='https://www.theguardian.com/world/ukraine/rss' }
+    @{ name='The Guardian: Middle East'; topic='war'; url='https://www.theguardian.com/world/middleeast/rss' }
     @{ name='MIT Technology Review'; topic='ai'; url='https://www.technologyreview.com/topic/artificial-intelligence/feed' }
     @{ name='MIT News'; topic='ai'; url='https://news.mit.edu/rss/topic/artificial-intelligence2' }
     @{ name='Google AI'; topic='ai'; url='https://blog.google/technology/ai/rss/' }
@@ -52,6 +53,7 @@ $results = foreach ($source in $sources) {
             $published = if ([DateTimeOffset]::TryParse($rawDate, [Globalization.CultureInfo]::InvariantCulture, [Globalization.DateTimeStyles]::AssumeUniversal, [ref]$date)) { $date.ToUniversalTime().ToString('o') } else { $null }
             $summary = [Net.WebUtility]::HtmlDecode(((Get-Field $item @('description','summary')) -replace '<[^>]+>', ' ')) -replace '\s+', ' '
             $topics = @($records[$id].topics) + @($source.topic)
+            if ($source.topic -ne 'ai' -and $title -match '\b(war|ceasefire|airstrikes?|armed conflict|invasion|missile strikes?)\b') { $topics += 'war' }
             $records[$id] = [ordered]@{
                 id=$id; title=$title; url=$uri.AbsoluteUri; source=$source.name
                 topics=@($topics | Where-Object { $_ } | Sort-Object -Unique)
